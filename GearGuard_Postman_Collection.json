@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "GearGuard API Collection",
+    "description": "Complete API collection for GearGuard Maintenance Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('token', jsonData.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@gearguard.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Teams",
+      "item": [
+        {
+          "name": "Create Team",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Maintenance Team\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-teams",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-teams"]
+            }
+          }
+        },
+        {
+          "name": "Get All Teams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-teams",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-teams"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipment",
+      "item": [
+        {
+          "name": "Create Equipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Industrial Printer XL500\",\n  \"serialNumber\": \"IP-XL500-2024-001\",\n  \"department\": \"Production\",\n  \"location\": \"Factory Floor - Section A\",\n  \"purchaseDate\": \"2024-01-15\",\n  \"warrantyEndDate\": \"2027-01-15\",\n  \"maintenanceTeamId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipments"]
+            }
+          }
+        },
+        {
+          "name": "Get All Equipment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipments"]
+            }
+          }
+        },
+        {
+          "name": "Get Equipment by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipments/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Equipment Maintenance Requests (Smart Button)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipments/1/maintenance-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipments", "1", "maintenance-requests"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Requests",
+      "item": [
+        {
+          "name": "Create Corrective Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Printer malfunction - urgent\",\n  \"type\": \"CORRECTIVE\",\n  \"equipmentId\": 1,\n  \"description\": \"Printer not responding to print commands\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests"]
+            }
+          }
+        },
+        {
+          "name": "Create Preventive Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Quarterly server maintenance\",\n  \"type\": \"PREVENTIVE\",\n  \"equipmentId\": 2,\n  \"scheduledDate\": \"2025-01-15T10:00:00\",\n  \"description\": \"Scheduled quarterly inspection and updates\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests"]
+            }
+          }
+        },
+        {
+          "name": "Get All Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests"]
+            }
+          }
+        },
+        {
+          "name": "Get Kanban Board",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests/kanban",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests", "kanban"]
+            }
+          }
+        },
+        {
+          "name": "Get Calendar View (Preventive Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests/calendar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests", "calendar"]
+            }
+          }
+        },
+        {
+          "name": "Assign Technician",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technicianId\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests/1/assign",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests", "1", "assign"]
+            }
+          }
+        },
+        {
+          "name": "Update Stage to IN_PROGRESS",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stage\": \"IN_PROGRESS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests/1/stage",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests", "1", "stage"]
+            }
+          }
+        },
+        {
+          "name": "Update Stage to REPAIRED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stage\": \"REPAIRED\",\n  \"durationHours\": 2.5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests/1/stage",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests", "1", "stage"]
+            }
+          }
+        },
+        {
+          "name": "Update Stage to SCRAP (Auto-scrap equipment)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stage\": \"SCRAP\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance-requests/1/stage",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "maintenance-requests", "1", "stage"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Technician\",\n  \"email\": \"newtech@gearguard.com\",\n  \"role\": \"TECHNICIAN\",\n  \"maintenanceTeamId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
